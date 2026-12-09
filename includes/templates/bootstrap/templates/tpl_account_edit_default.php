@@ -1,7 +1,7 @@
 <?php
 /**
  * Page Template
- * 
+ *
  * BOOTSTRAP v3.8.0
  *
  * Loaded automatically by index.php?main_page=account_edit.
@@ -38,15 +38,27 @@ if (zen_config('ACCOUNT_GENDER') === 'true') {
             </div>
             <div class="p-2"></div>
 <?php
- }
+}
 ?>
             <label class="inputLabel" for="firstname"><?= ENTRY_FIRST_NAME ?></label>
             <?= zen_draw_input_field('firstname', $account->fields['customers_firstname'], 'id="firstname" placeholder="' . ENTRY_FIRST_NAME_TEXT . '"' . ((int)zen_config('ENTRY_FIRST_NAME_MIN_LENGTH ')> 0 ? ' required' : '')) ?>
             <div class="p-2"></div>
 
+<?php if ($_SESSION['language'] === 'japanese') { ?>
+            <label class="inputLabel" for="firstname_kana"><?= ENTRY_FIRST_NAME_KANA ?></label>
+            <?= zen_draw_input_field('firstname_kana', $account->fields['customers_firstname_kana'], 'id="firstname_kana" placeholder="' . ENTRY_FIRST_NAME_KANA_TEXT . '"' . ((int)zen_config('ENTRY_FIRST_NAME_MIN_LENGTH') > 0 ? ' required' : '')) ?>
+            <br class="clearBoth">
+<?php } ?>
             <label class="inputLabel" for="lastname"><?= ENTRY_LAST_NAME ?></label>
             <?= zen_draw_input_field('lastname', $account->fields['customers_lastname'], 'id="lastname" placeholder="' . ENTRY_LAST_NAME_TEXT . '"' . ((int)zen_config('ENTRY_LAST_NAME_MIN_LENGTH') > 0 ? ' required' : '')) ?>
             <div class="p-2"></div>
+
+<?php if ($_SESSION['language'] === 'japanese') { ?>
+            <label class="inputLabel" for="lastname_kana"><?= ENTRY_LAST_NAME_KANA ?></label>
+            <?= zen_draw_input_field('lastname_kana', $account->fields['customers_lastname_kana'], 'id="lastname_kana" placeholder="' . ENTRY_LAST_NAME_KANA_TEXT . '"' . ((int)zen_config('ENTRY_LAST_NAME_MIN_LENGTH') > 0 ? ' required' : '')) ?>
+            <br class="clearBoth">
+<?php } ?>
+
 <?php
 if (zen_config('ACCOUNT_DOB') === 'true') {
 ?>
@@ -69,7 +81,7 @@ if (zen_config('ACCOUNT_FAX_NUMBER') === 'true' ) {
             <label class="inputLabel" for="fax"><?= ENTRY_FAX_NUMBER ?></label>
             <?= zen_draw_input_field('fax', $account->fields['customers_fax'], 'id="fax" placeholder="' . ENTRY_FAX_NUMBER_TEXT . '"', 'tel') ?>
             <div class="p-2"></div>
-<?php 
+<?php
 }
 
 if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2' && $customers_referral == '') {
@@ -97,7 +109,7 @@ if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2' && $customers_referral != ''
         <h4 id="details-card-header" class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
         <div id="details-card-body" class="card-body p-3">
             <div class="custom-control custom-radio custom-control-inline">
-                <?= zen_draw_radio_field('email_format', 'HTML', $email_pref_html,'id="email-format-html"') . '<label class="custom-control-label" for="email-format-html">' . ENTRY_EMAIL_HTML_DISPLAY . '</label>' ?> 
+                <?= zen_draw_radio_field('email_format', 'HTML', $email_pref_html,'id="email-format-html"') . '<label class="custom-control-label" for="email-format-html">' . ENTRY_EMAIL_HTML_DISPLAY . '</label>' ?>
             </div>
             <div class="custom-control custom-radio custom-control-inline">
                 <?= zen_draw_radio_field('email_format', 'TEXT', $email_pref_text, 'id="email-format-text"') . '<label  class="custom-control-label" for="email-format-text">' . ENTRY_EMAIL_TEXT_DISPLAY . '</label>' ?>
